@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farrel Hotel - Kenyamanan & Kemewahan Modern</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display untuk kesan mewah & Inter untuk keterbacaan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- ==========================================
+         NAVIGASI UTAMA (RESPONSIF)
+    =========================================== -->
+    <header class="fixed w-full top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-amber-500 shadow-md group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-hotel text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-slate-900">Farrel</span>
+                        <span class="font-serif text-2xl font-light text-amber-600">Hotel</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="nav-link text-sm font-medium text-slate-700 hover:text-amber-600 transition-colors py-2">Beranda</a>
+                    <a href="#galeri" class="nav-link text-sm font-medium text-slate-700 hover:text-amber-600 transition-colors py-2">Galeri</a>
+                    <a href="#kontak" class="nav-link text-sm font-medium text-slate-700 hover:text-amber-600 transition-colors py-2">Kontak</a>
+                    <a href="https://wa.me/6285123869886?text=Halo%20Farrel%20Hotel,%20saya%20ingin%20bertanya%20tentang%20reservasi%20kamar." target="_blank" rel="noopener noreferrer" 
+                       class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Pesan Kamar</span>
+                    </a>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="text-slate-700 hover:text-amber-600 focus:outline-none p-2 rounded-lg" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-600">Beranda</a>
+            <a href="#galeri" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-600">Galeri</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-600">Kontak</a>
+            <div class="pt-2 px-2">
+                <a href="https://wa.me/6285123869886?text=Halo%20Farrel%20Hotel,%20saya%20ingin%20melakukan%20reservasi." target="_blank" rel="noopener noreferrer" 
+                   class="w-full bg-amber-600 hover:bg-amber-700 text-white text-center font-medium px-5 py-3 rounded-xl shadow flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chat WhatsApp Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         1. BAGIAN BERANDA (HERO & FASILITAS)
+    =========================================== -->
+    <section id="beranda" class="pt-20">
+        <!-- Hero Banner -->
+        <div class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-slate-900">
+            <!-- Gambar Latar Belakang -->
+            <img src="https://images.unsplash.com/photo-1542314831-c6a4d27ce66f?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/1e293b/f59e0b?text=Farrel+Hotel'"
+                 alt="Eksterior Mewah Farrel Hotel" 
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-105 transition-transform duration-1000">
+            
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent"></div>
+
+            <!-- Konten Hero -->
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6 backdrop-blur-sm">
+                    Selamat Datang di Oase Ketenangan
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-6">
+                    Pengalaman Menginap Tak Terlupakan di <span class="text-amber-400 italic">Farrel Hotel</span>
+                </h1>
+                <p class="text-stone-200 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                    Nikmati perpaduan sempurna antara arsitektur modern, pelayanan ramah khas Indonesia, dan kenyamanan bintang lima untuk perjalanan bisnis maupun liburan keluarga Anda.
+                </p>
+                
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#galeri" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold shadow-lg shadow-amber-600/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-images"></i>
+                        <span>Jelajahi Galeri</span>
+                    </a>
+                    <a href="#kontak" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Hubungi & Reservasi</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keunggulan & Fasilitas Utama -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20 pb-16">
+            <div class="bg-white rounded-3xl shadow-xl border border-stone-100 p-6 sm:p-10">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Fasilitas Unggulan Kami</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2">Dirancang khusus untuk memastikan setiap detik waktu istirahat Anda berkualitas.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Fasilitas 1: Kamar Nyaman -->
+                    <div class="p-6 rounded-2xl bg-stone-50 hover:bg-amber-50/60 border border-stone-100 hover:border-amber-200 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-bed"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Kamar Nyaman</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Kasur ortopedi premium, linen katun lembut, serta tata cahaya hangat untuk tidur nyenyak.</p>
+                    </div>
+
+                    <!-- Fasilitas 2: Wi-Fi Cepat -->
+                    <div class="p-6 rounded-2xl bg-stone-50 hover:bg-amber-50/60 border border-stone-100 hover:border-amber-200 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Wi-Fi Super Cepat</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Akses internet fiber optik gratis berkecepatan tinggi di seluruh kamar dan area publik hotel.</p>
+                    </div>
+
+                    <!-- Fasilitas 3: Kolam Renang -->
+                    <div class="p-6 rounded-2xl bg-stone-50 hover:bg-amber-50/60 border border-stone-100 hover:border-amber-200 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-person-swimming"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Kolam Renang</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Kolam renang outdoor dengan suasana tropis yang menyegarkan untuk dewasa dan anak-anak.</p>
+                    </div>
+
+                    <!-- Fasilitas 4: Restoran -->
+                    <div class="p-6 rounded-2xl bg-stone-50 hover:bg-amber-50/60 border border-stone-100 hover:border-amber-200 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Restoran & Kafe</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Sajian kuliner nusantara autentik dan hidangan internasional dari koki berpengalaman.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. BAGIAN GALERI FOTO HOTEL
+    =========================================== -->
+    <section id="galeri" class="py-20 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Judul Seksi Galeri -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-semibold text-sm tracking-wider uppercase">Visual & Suasana</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Galeri Farrel Hotel</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Intip setiap sudut kemewahan dan kenyamanan yang kami tawarkan. Klik pada foto untuk memperbesar tampilan.
+                </p>
+            </div>
+
+            <!-- Grid Galeri (Dirender via JS agar mudah dikelola & interaktif dengan Lightbox) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Item galeri akan diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. BAGIAN KONTAK & RESERVASI
+    =========================================== -->
+    <section id="kontak" class="py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amber-600 font-semibold text-sm tracking-wider uppercase">Layanan Pelanggan 24 Jam</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Hubungi Kami</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Punya pertanyaan seputar ketersediaan kamar, harga spesial, atau acara khusus? Tim kami siap membantu Anda kapan saja.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Kolom Kiri: Informasi Kontak Langsung -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-slate-900 text-white rounded-3xl p-8 shadow-xl relative overflow-hidden">
+                        <!-- Aksen Dekoratif -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl"></div>
+                        
+                        <h3 class="font-serif text-2xl font-bold mb-2">Informasi Kontak</h3>
+                        <p class="text-stone-300 text-sm mb-8">Silakan hubungi kami langsung melalui WhatsApp atau Email resmi Farrel Hotel.</p>
+
+                        <div class="space-y-6">
+                            <!-- Kartu WhatsApp -->
+                            <div class="flex items-start space-x-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500/50 transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-stone-400 uppercase tracking-wider font-medium">WhatsApp & Telepon</p>
+                                    <p class="text-lg font-semibold text-white mt-0.5">085123869886</p>
+                                    <a href="https://wa.me/6285123869886?text=Halo%20Farrel%20Hotel,%20saya%20ingin%20bertanya%20tentang%20informasi%20kamar." 
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 mt-3 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <span>Chat via WhatsApp</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Gmail -->
+                            <div class="flex items-start space-x-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500/50 transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-stone-400 uppercase tracking-wider font-medium">Alamat Gmail</p>
+                                    <p class="text-base sm:text-lg font-semibold text-white mt-0.5 truncate">farrelkecil@gmail.com</p>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <a href="mailto:farrelkecil@gmail.com?subject=Pertanyaan%20Reservasi%20Farrel%20Hotel" 
+                                           class="inline-flex items-center gap-2 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg transition-colors">
+                                            <span>Kirim Email</span>
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                        </a>
+                                        <button type="button" onclick="copyEmail()" 
+                                                class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-stone-200 px-3 py-2 rounded-lg transition-colors">
+                                            <i class="fa-regular fa-copy"></i>
+                                            <span>Salin</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jam Operasional -->
+                            <div class="flex items-start space-x-4 pt-2 px-2">
+                                <div class="text-amber-400 mt-1">
+                                    <i class="fa-regular fa-clock text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-white">Resepsionis & Check-in</p>
+                                    <p class="text-xs text-stone-400 mt-1">Check-in: 14.00 WIB • Check-out: 12.00 WIB<br>Layanan resepsionis tersedia 24 Jam setiap hari.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Formulir Pesan / Reservasi Cepat -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-stone-200/80">
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">Kirim Pesan atau Permintaan Reservasi</h3>
+                        <p class="text-slate-500 text-sm mb-6">Isi formulir di bawah ini, dan pesan Anda akan langsung diteruskan ke tim reservasi kami.</p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nama" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="nama" name="nama" required placeholder="Contoh: Budi Santoso"
+                                           class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label for="telepon" class="block text-sm font-medium text-slate-700 mb-1.5">Nomor WhatsApp Anda *</label>
+                                    <input type="tel" id="telepon" name="telepon" required placeholder="Contoh: 081234567890"
+                                           class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="checkin" class="block text-sm font-medium text-slate-700 mb-1.5">Rencana Tanggal Check-in</label>
+                                    <input type="date" id="checkin" name="checkin"
+                                           class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-sm text-slate-700">
+                                </div>
+                                <div>
+                                    <label for="tipe_kamar" class="block text-sm font-medium text-slate-700 mb-1.5">Pilihan Tipe Kamar</label>
+                                    <select id="tipe_kamar" name="tipe_kamar"
+                                            class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-sm bg-white text-slate-700">
+                                        <option value="Superior Room">Superior Room</option>
+                                        <option value="Deluxe King Room">Deluxe King Room</option>
+                                        <option value="Executive Suite">Executive Suite</option>
+                                        <option value="Family Suite">Family Suite</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="pesan" class="block text-sm font-medium text-slate-700 mb-1.5">Pesan / Catatan Tambahan *</label>
+                                <textarea id="pesan" name="pesan" rows="4" required placeholder="Tuliskan pertanyaan atau permintaan khusus Anda di sini..."
+                                          class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-sm"></textarea>
+                            </div>
+
+                            <!-- Pilihan Metode Kirim -->
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button type="submit" data-method="whatsapp"
+                                        class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Kirim via WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="sendViaEmail()"
+                                        class="sm:w-auto bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <span>Kirim via Gmail</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-slate-950 text-stone-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 bg-amber-600 rounded-lg flex items-center justify-center text-white">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <span class="font-serif text-xl font-bold text-white">Farrel <span class="text-amber-500 font-light">Hotel</span></span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#beranda" class="hover:text-amber-400 transition-colors">Beranda</a>
+                    <a href="#galeri" class="hover:text-amber-400 transition-colors">Galeri</a>
+                    <a href="#kontak" class="hover:text-amber-400 transition-colors">Kontak</a>
+                    <a href="mailto:farrelkecil@gmail.com" class="hover:text-amber-400 transition-colors">farrelkecil@gmail.com</a>
+                    <a href="https://wa.me/6285123869886" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">085123869886</a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800/80 mt-8 pt-8 text-center text-xs text-stone-500">
+                &copy; <span id="year"></span> Farrel Hotel. Hak Cipta Dilindungi Undang-Undang.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL LIGHTBOX GALERI
+    =========================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 transition-opacity duration-300" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700" onclick="event.stopPropagation()">
+            <!-- Tombol Tutup -->
+            <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-amber-600 text-white flex items-center justify-center transition-colors" aria-label="Tutup Preview">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Tombol Navigasi Kiri & Kanan -->
+            <button type="button" onclick="changeLightboxImage(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-amber-600 text-white flex items-center justify-center transition-colors" aria-label="Foto Sebelumnya">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="changeLightboxImage(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-amber-600 text-white flex items-center justify-center transition-colors" aria-label="Foto Berikutnya">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- Gambar Utama -->
+            <div class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[70vh] object-contain">
+            </div>
+
+            <!-- Keterangan Foto -->
+            <div class="p-5 sm:p-6 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span id="lightbox-category" class="text-xs font-semibold uppercase tracking-wider text-amber-400"></span>
+                    <h3 id="lightbox-title" class="font-serif text-xl font-bold mt-0.5"></h3>
+                    <p id="lightbox-desc" class="text-stone-300 text-sm mt-1"></p>
+                </div>
+                <div class="text-xs text-stone-400 shrink-0" id="lightbox-counter"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION (PENGGANTI ALERT)
+    =========================================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Pesan berhasil diproses!</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERAKTIVITAS
+    =========================================== -->
+    <script>
+        // Set tahun otomatis di footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. DATA GALERI HOTEL (Menggunakan foto berkualitas tinggi dari Unsplash)
+        const galleryItems = [
+            {
+                title: "Fasad & Eksterior Farrel Hotel",
+                category: "Eksterior",
+                desc: "Arsitektur modern elegan yang menyambut kedatangan setiap tamu dengan kemewahan hangat.",
+                url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "Deluxe King Suite",
+                category: "Kamar Tidur",
+                desc: "Kamar tidur luas dilengkapi tempat tidur king-size, pencahayaan lembut, dan pemandangan kota.",
+                url: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "Grand Lobby & Lounge",
+                category: "Lobi",
+                desc: "Area lobi yang lapang dengan sentuhan interior marmer dan kayu alami untuk bersantai.",
+                url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "Kolam Renang Outdoor",
+                category: "Fasilitas",
+                desc: "Bersantai di tepi kolam renang jernih yang dikelilingi taman tropis yang asri.",
+                url: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "Restoran & Fine Dining",
+                category: "Kuliner",
+                desc: "Nikmati sarapan prasmanan dan hidangan makan malam romantis dengan suasana hangat.",
+                url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                title: "Executive Bathroom",
+                category: "Kamar Mandi",
+                desc: "Kamar mandi modern dilengkapi rain shower air hangat dan perlengkapan mandi premium.",
+                url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+
+        // Render Kartu Galeri ke DOM
+        const galleryGrid = document.getElementById('gallery-grid');
+        galleryItems.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = "group relative rounded-2xl overflow-hidden bg-stone-200 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[4/3]";
+            card.onclick = () => openLightbox(index);
+
+            card.innerHTML = `
+                <img src="${item.url}" 
+                     onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=${encodeURIComponent(item.title)}'"
+                     alt="${item.title}" 
+                     loading="lazy"
+                     class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 p-5 text-white transform translate-y-1 group-hover:translate-y-0 transition-transform">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">${item.category}</span>
+                    <h3 class="font-serif text-lg font-bold leading-snug">${item.title}</h3>
+                    <p class="text-xs text-stone-300 mt-1 line-clamp-2 opacity-90">${item.desc}</p>
+                </div>
+            `;
+            galleryGrid.appendChild(card);
+        });
+
+        // 2. LOGIKA LIGHTBOX MODAL
+        let currentImageIndex = 0;
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxContent();
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Mencegah scroll latar belakang
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightboxImage(step) {
+            currentImageIndex = (currentImageIndex + step + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = galleryItems[currentImageIndex];
+            lightboxImg.src = item.url;
+            lightboxImg.alt = item.title;
+            lightboxCategory.textContent = item.category;
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.desc;
+            lightboxCounter.textContent = `Foto ${currentImageIndex + 1} dari ${galleryItems.length}`;
+        }
+
+        // Dukungan tombol keyboard (Esc, Panah Kiri, Panah Kanan) saat Lightbox terbuka
+        document.addEventListener('keydown', (e) => {
+            if (lightboxModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+        });
+
+        // 3. NAVIGASI MOBILE TOGGLE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu mobile otomatis saat link diklik
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 4. NOTIFIKASI TOAST & SALIN EMAIL
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        function copyEmail() {
+            const email = "farrelkecil@gmail.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Alamat Gmail disalin: " + email);
+        }
+
+        // 5. FORMULIR KONTAK (INTEGRASI WHATSAPP & GMAIL)
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const telepon = document.getElementById('telepon').value.trim();
+            const checkin = document.getElementById('checkin').value || 'Belum ditentukan';
+            const tipeKamar = document.getElementById('tipe_kamar').value;
+            const pesan = document.getElementById('pesan').value.trim();
+
+            const textWA = `Halo *Farrel Hotel*, saya ingin menghubungi/reservasi:\n\n` +
+                           `• *Nama:* ${nama}\n` +
+                           `• *No. HP:* ${telepon}\n` +
+                           `• *Tgl Check-in:* ${checkin}\n` +
+                           `• *Tipe Kamar:* ${tipeKamar}\n` +
+                           `• *Pesan:* ${pesan}`;
+
+            const waUrl = `https://wa.me/6285123869886?text=${encodeURIComponent(textWA)}`;
+            showToast("Mengarahkan ke WhatsApp Farrel Hotel...");
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        function sendViaEmail() {
+            const nama = document.getElementById('nama').value.trim();
+            const telepon = document.getElementById('telepon').value.trim();
+            const checkin = document.getElementById('checkin').value || 'Belum ditentukan';
+            const tipeKamar = document.getElementById('tipe_kamar').value;
+            const pesan = document.getElementById('pesan').value.trim();
+
+            if (!nama || !pesan) {
+                showToast("Mohon isi Nama Lengkap dan Pesan terlebih dahulu.");
+                return;
+            }
+
+            const subject = `Reservasi / Pertanyaan Farrel Hotel - ${nama}`;
+            const body = `Halo Farrel Hotel,\n\n` +
+                         `Nama: ${nama}\n` +
+                         `No. WhatsApp: ${telepon}\n` +
+                         `Rencana Check-in: ${checkin}\n` +
+                         `Tipe Kamar: ${tipeKamar}\n\n` +
+                         `Pesan:\n${pesan}`;
+
+            const mailtoUrl = `mailto:farrelkecil@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast("Membuka aplikasi email Anda...");
+            window.location.href = mailtoUrl;
+        }
+    </script>
+</body>
+</html>
